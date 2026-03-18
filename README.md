@@ -10,11 +10,17 @@ A collection of skills and commands for AI coding agents — [Claude Code](https
 
 ## Commands
 
-| Command | Description |
-|---------|-------------|
-| [/justify](commands/justify.md) | Deep self-critical justification of all code changes in the current branch |
-| [/sync](commands/sync.md) | Synchronize current branch with master, with conflict resolution |
-| [/wil](commands/wil.md) | "What I Learned" — extract lessons from the current session into project memory |
+### [/justify](commands/justify.md)
+
+Deep self-critical justification of all code changes in the current branch or working tree. Spawns one or more subagents that treat the code as if written by someone else — no defensiveness. For each significant decision, produces: what was done, why, alternatives not taken, honest assessment, and confidence level. Pairs well with the `justify-changes` skill.
+
+### [/sync](commands/sync.md)
+
+Synchronize the current branch with master by fetching and merging `origin/master`. Handles uncommitted changes (stash/commit/abort), detects merge conflicts, and walks through resolution for each conflicted file — analyzing both sides and proposing or asking for guidance.
+
+### [/wil](commands/wil.md)
+
+"What I Learned" — analyzes the current conversation to extract non-obvious lessons: debugging insights, architectural decisions, gotchas, and best practices. Evaluates each for relevance and novelty, then proposes additions to `CLAUDE.md` or project memory (`.claude/rules/`).
 
 ## Installation
 
